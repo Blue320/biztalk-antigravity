@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>업무 말투 변환기 | BizTalk Converter</title>
+  <meta name="description" content="AI 기반 업무 말투 변환기. 수신 대상에 맞춰 최적의 비즈니스 어조로 자동 변환합니다.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Outfit', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            slate: {
+              950: '#090D16',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Styles (minimal) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200 flex flex-col justify-between p-4 md:p-8">
+  
+  <div class="max-w-6xl mx-auto w-full flex flex-col gap-8">
+    <!-- Header Section -->
+    <header class="text-center space-y-2 mt-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-xs font-bold text-indigo-400 font-display uppercase tracking-widest">
+        <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse"></span>
+        BIZTALK CONVERTER
+      </div>
+      <h1 class="text-3xl md:text-4xl font-bold font-display tracking-tight text-white">
+        말 한마디로 결정되는 비즈니스의 품격.
+      </h1>
+      <p class="text-slate-400 text-sm md:text-base max-w-xl mx-auto font-normal">
+        날것의 생각을 입력하고 수신 대상을 선택하세요. AI가 최적의 비즈니스 어조로 깔끔하게 튜닝해 드립니다.
+      </p>
+    </header>
+
+    <!-- Main Workspace (Split Screen Layout) -->
+    <main class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+      <!-- Left Panel: Input Area -->
+      <section class="bg-slate-900/90 border border-slate-800/80 rounded-2xl p-6 shadow-2xl flex flex-col gap-5 backdrop-blur-xl">
+        <div class="flex items-center justify-between border-b border-slate-800/80 pb-3">
+          <div class="flex items-center gap-2 font-display text-xs font-bold tracking-wider text-slate-400 uppercase">
+            <svg class="w-4 h-4 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+            <span>INPUT TEXT</span>
+          </div>
+          <span class="text-xs text-slate-500 font-mono" id="charCount">0 자</span>
+        </div>
+
+        <div class="flex-1 min-h-[180px]">
+          <textarea 
+            id="inputText" 
+            class="w-full h-full min-h-[180px] bg-slate-950/60 text-slate-100 placeholder-slate-600 border border-slate-800 rounded-xl p-4 text-sm leading-relaxed focus:outline-none focus:border-indigo-500/80 focus:ring-2 focus:ring-indigo-500/20 transition-all resize-y"
+            placeholder="변환할 메시지 원문을 자유롭게 적어보세요.&#10;예) 오늘 아파서 병원 가느라 좀 늦을듯 ㅠㅠ 보고서 완료는 오후 2시쯤 가능해"
+          ></textarea>
+        </div>
+
+        <!-- Audience Selector Section -->
+        <div class="space-y-3">
+          <div class="font-display text-[11px] font-bold tracking-wider text-slate-500 uppercase">SELECT TARGET AUDIENCE</div>
+          
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" role="radiogroup" aria-label="수신 대상 선택">
+            <button class="audience-card active border border-indigo-500/80 bg-indigo-950/40 text-white ring-2 ring-indigo-500/50 shadow-lg shadow-indigo-500/10 rounded-xl p-3 flex flex-col items-center gap-1 transition-all cursor-pointer" data-target="boss" type="button">
+              <span class="text-xl">💼</span>
+              <span class="text-xs font-semibold">상사 / 임원</span>
+              <span class="text-[10px] font-mono text-indigo-400">boss</span>
+            </button>
+
+            <button class="audience-card border border-slate-800 bg-slate-950/50 text-slate-400 hover:border-slate-700 hover:bg-slate-800/50 hover:text-slate-200 rounded-xl p-3 flex flex-col items-center gap-1 transition-all cursor-pointer" data-target="colleague" type="button">
+              <span class="text-xl">🤝</span>
+              <span class="text-xs font-semibold">타팀 동료</span>
+              <span class="text-[10px] font-mono text-slate-500">colleague</span>
+            </button>
+
+            <button class="audience-card border border-slate-800 bg-slate-950/50 text-slate-400 hover:border-slate-700 hover:bg-slate-800/50 hover:text-slate-200 rounded-xl p-3 flex flex-col items-center gap-1 transition-all cursor-pointer" data-target="client" type="button">
+              <span class="text-xl">🏢</span>
+              <span class="text-xs font-semibold">고객 / 외부</span>
+              <span class="text-[10px] font-mono text-slate-500">client</span>
+            </button>
+
+            <button class="audience-card border border-slate-800 bg-slate-950/50 text-slate-400 hover:border-slate-700 hover:bg-slate-800/50 hover:text-slate-200 rounded-xl p-3 flex flex-col items-center gap-1 transition-all cursor-pointer" data-target="team" type="button">
+              <span class="text-xl">☕</span>
+              <span class="text-xs font-semibold">팀 내 동료</span>
+              <span class="text-[10px] font-mono text-slate-500">team</span>
+            </button>
+          </div>
+
+          <!-- Target Tone Guide Bar -->
+          <div class="bg-slate-950/70 border border-slate-800/60 rounded-lg p-3 text-xs text-slate-400 flex items-center gap-2">
+            <span>💡</span>
+            <span id="guideText">격식 있는 경어체로 공손하고 간결하게 변환합니다.</span>
+          </div>
+        </div>
+
+        <!-- Action Button -->
+        <div class="pt-1">
+          <button id="convertBtn" class="w-full py-3.5 px-5 bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-display text-sm font-semibold rounded-xl shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2 transition-all cursor-pointer" type="button">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            <span>프로 비즈니스 말투로 변환하기</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Panel: Output Area -->
+      <section class="bg-slate-900/90 border border-slate-800/80 rounded-2xl p-6 shadow-2xl flex flex-col gap-5 backdrop-blur-xl relative">
+        <div class="flex items-center justify-between border-b border-slate-800/80 pb-3">
+          <div class="flex items-center gap-2 font-display text-xs font-bold tracking-wider text-slate-400 uppercase">
+            <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 11 12 14 22 4"></polyline>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <span>CONVERTED RESULT</span>
+          </div>
+          <span id="statusBadge" class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700">준비됨</span>
+        </div>
+
+        <div class="flex-1 relative flex flex-col min-h-[300px]">
+          <textarea 
+            id="outputText" 
+            readonly 
+            class="w-full flex-1 min-h-[300px] bg-slate-950/60 text-slate-100 placeholder-slate-600 border border-slate-800 rounded-xl p-4 text-sm leading-relaxed focus:outline-none resize-y"
+            placeholder="변환 버튼을 누르면 이곳에 정교하게 조율된 비즈니스 메시지가 출력됩니다."
+          ></textarea>
+          
+          <!-- Loading Overlay Animation -->
+          <div id="loadingOverlay" class="absolute inset-0 bg-slate-950/90 rounded-xl flex items-center justify-center backdrop-blur-sm transition-opacity duration-300 hidden">
+            <div class="flex flex-col items-center gap-3 text-center p-6">
+              <span class="font-mono text-3xl text-indigo-400 animate-blink">█</span>
+              <p class="text-xs text-slate-400 font-medium">Solar-Pro3 AI가 메시지를 정교하게 튜닝 중입니다...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Copy Action Button -->
+        <div class="pt-1">
+          <button id="copyBtn" class="w-full py-3.5 px-5 bg-slate-800/80 hover:bg-emerald-950/40 hover:border-emerald-500/50 hover:text-emerald-300 disabled:opacity-40 disabled:cursor-not-allowed border border-slate-700/80 text-slate-200 font-display text-sm font-semibold rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer" type="button" disabled>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="copyBtnText">결과 복사하기</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-slate-500 py-4">
+      <p>Powered by <strong class="text-slate-400">Upstage Solar-Pro3</strong> &amp; FastAPI • Built for Professional Workflow</p>
+    </footer>
+  </div>
+
+  <!-- Toast Notification Pop-up -->
+  <div id="toastNotification" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 border border-emerald-500/80 text-slate-100 px-5 py-3 rounded-full shadow-2xl shadow-emerald-900/30 flex items-center gap-2.5 text-sm font-medium transition-all duration-300 z-50 hidden">
+    <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+      <polyline points="22 4 12 14.01 9 11.01"></polyline>
+    </svg>
+    <span id="toastText">클립보드에 변환 결과가 복사되었습니다!</span>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="js/app.js"></script>
+</body>
+</html>

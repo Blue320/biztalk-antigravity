@@ -1,0 +1,118 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": 1,
+        "title": "환경 준비 및 프로젝트 초기 설정",
+        "description": "프로젝트 디렉토리 구조 생성, 가상환경 구성, 패키지 설치 및 .env/git 설정 완료",
+        "status": "done",
+        "priority": "high",
+        "dependencies": [],
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "GitHub 레포지토리 및 디렉토리 구조 생성",
+            "description": "biztalk_antigravity 레포지토리 및 backend, frontend 폴더 생성",
+            "status": "done"
+          },
+          {
+            "id": 2,
+            "title": "환경 변수 및 GitIgnore 설정",
+            "description": ".env 파일에 UPSTAGE_API_KEY 설정 및 .gitignore 파일에 .env 등록",
+            "status": "done"
+          },
+          {
+            "id": 3,
+            "title": "의존성 라이브러리 설치",
+            "description": "backend/requirements.txt 작성 및 uv/pip를 통한 가상환경(.venv) 의존성 설치",
+            "status": "done"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "FastAPI 백엔드 개발 및 Solar-Pro3 연동",
+        "description": "FastAPI 기반 RESTful API 및 Upstage Solar-Pro3 어조 변환 엔진 구현",
+        "status": "done",
+        "priority": "high",
+        "dependencies": [1],
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Pydantic 요청/응답 스키마 정의 (schemas.py)",
+            "description": "ConvertRequest(text, target_audience) 및 ConvertResponse 스키마 정의",
+            "status": "done"
+          },
+          {
+            "id": 2,
+            "title": "수신 대상별 프롬프트 템플릿 작성 (templates.py)",
+            "description": "boss, colleague, client, team 수신대상 4종에 대한 프롬프트 정의",
+            "status": "done"
+          },
+          {
+            "id": 3,
+            "title": "Solar-Pro3 변환 서비스 구현 (tone_converter.py)",
+            "description": "LangChain 및 ChatUpstage (Solar-Pro3) 연동 변환 로직 개발",
+            "status": "done"
+          },
+          {
+            "id": 4,
+            "title": "API 라우터 및 메인 앱 설정 (convert.py, main.py)",
+            "description": "POST /api/convert, GET /health, Swagger UI (/docs) 및 CORS 미들웨어 설정",
+            "status": "done"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "프론트엔드 UI 개발 및 API 연동",
+        "description": "HTML5/Tailwind CSS 및 Vanilla JS 기반 수신 대상 선택, 변환 호출, 복사 기능 구현",
+        "status": "done",
+        "priority": "high",
+        "dependencies": [2],
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "웹 UI 레이아웃 및 스타일링 (index.html, style.css)",
+            "description": "텍스트 입력창, 수신 대상 선택 4종 버튼, 변환/복사 버튼 및 Tailwind CSS 레이아웃 구축",
+            "status": "done"
+          },
+          {
+            "id": 2,
+            "title": "JavaScript 클라이언트 로직 구현 (app.js)",
+            "description": "API 호출, 로딩 상태 스피너 제어, 변환 결과 출력 및 클립보드 복사 기능 이벤트 연동",
+            "status": "done"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "프로덕션 배포 및 Vercel 서비스 구축",
+        "description": "GitHub 저장소 연동 및 Vercel을 통한 백엔드/프론트엔드 통합 배포",
+        "status": "pending",
+        "priority": "medium",
+        "dependencies": [3],
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "GitHub 레포지토리 코드 최종 검토 및 푸시",
+            "description": "최종 작동 코드 및 vercel.json 배포 설정 포함 푸시",
+            "status": "pending"
+          },
+          {
+            "id": 2,
+            "title": "Vercel 프로젝트 연결 및 환경변수 설정",
+            "description": "Vercel 프로젝트 생성 후 UPSTAGE_API_KEY 환경변수 등록",
+            "status": "pending"
+          },
+          {
+            "id": 3,
+            "title": "API_BASE URL 업데이트 및 실제 배포 엔드포인트 동작 검증",
+            "description": "배포된 프론트엔드 및 백엔드 간 실제 어조 변환 정상 작동 검증",
+            "status": "pending"
+          }
+        ]
+      }
+    ]
+  }
+}
